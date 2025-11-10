@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Images
+zdjecia_z_ksiazki/
+
+# Backup files
+*.bak
+*~
+
+# Deployment scripts (keep local only)
+deploy_*.sh
+deploy_*.md

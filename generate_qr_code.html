@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code - Test Matematyczny</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        #qrcode {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .url {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 14px;
+            color: #333;
+            margin: 20px 0;
+        }
+        
+        .instructions {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 10px 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            button {
+                display: none;
+            }
+            
+            .print-only {
+                display: block;
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top: 2px dashed #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Test Matematyczny - Klasa 4</h1>
+        <p class="subtitle">Zeskanuj kod QR aby otworzyć test</p>
+        
+        <div id="qrcode"></div>
+        
+        <div class="url">
+            <strong>Link:</strong><br>
+            https://jacek-janczak.github.io/test-matematyczny-klasa4/test_matematyczny.html
+        </div>
+        
+        <button onclick="window.print()">🖨️ Wydrukuj</button>
+        <button onclick="downloadQR()">💾 Pobierz QR Code</button>
+        
+        <div class="instructions">
+            <h3>📋 Jak używać:</h3>
+            <ol>
+                <li><strong>Wydrukuj</strong> tę stronę i wywieś w klasie</li>
+                <li>Uczniowie <strong>skanują kod QR</strong> telefonem</li>
+                <li>Test otwiera się automatycznie w przeglądarce</li>
+                <li>Wyniki zapisują się lokalnie na urządzeniu ucznia</li>
+            </ol>
+        </div>
+        
+        <div class="print-only">
+            <h2>Test Matematyczny - Klasa 4</h2>
+            <p>Zeskanuj kod QR telefonem aby rozpocząć test</p>
+            <p><strong>Link:</strong> https://jacek-janczak.github.io/test-matematyczny-klasa4/test_matematyczny.html</p>
+        </div>
+    </div>
+    
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        // Generate QR Code
+        const url = "https://jacek-janczak.github.io/test-matematyczny-klasa4/test_matematyczny.html";
+        
+        new QRCode(document.getElementById("qrcode"), {
+            text: url,
+            width: 256,
+            height: 256,
+            colorDark: "#667eea",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        // Download QR Code
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            const url = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = 'test-matematyczny-qr-code.png';
+            link.href = url;
+            link.click();
+        }
+    </script>
+</body>
+</html>
+
